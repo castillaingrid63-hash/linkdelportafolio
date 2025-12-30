@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingrid Sara | Dreamy Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --hk-pink: #ff85bc;
+            --hk-pink-light: #ffd1dc;
+            --glass-bg: rgba(255, 255, 255, 0.25); 
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-color: #5c3a41;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: url('https://cur.cursors-4u.net/toons/too-9/too828.cur'), auto;
+            background: linear-gradient(135deg, #ffe6f0 0%, #fff0f5 100%);
+        }
+
+        /* --- VIDEO DE FONDO --- */
+        #bg-video {
+            position: fixed; right: 0; bottom: 0;
+            min-width: 100%; min-height: 100%;
+            width: auto; height: auto; z-index: -100;
+            background-size: cover;
+            object-fit: cover;
+            filter: brightness(1.1) contrast(0.9);
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            z-index: -99; pointer-events: none;
+        }
+
+        a, button { cursor: url('https://cur.cursors-4u.net/toons/too-9/too828.cur'), pointer; }
+
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes gentleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .content-wrapper {
+            animation: floatUp 1s ease-out;
+            max-width: 1200px; margin: 0 auto; padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+        
+        .header-glass {
+            display: inline-block;
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            padding: 40px 60px;
+            border-radius: 50px;
+            border: 3px solid white;
+            box-shadow: 0 10px 25px rgba(255, 133, 188, 0.2);
+            position: relative;
+        }
+        
+        .header-glass::before {
+            content: '🎀'; position: absolute; top: -25px; left: -20px; font-size: 4rem;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+        }
+
+        .avatar-container {
+            width: 130px; height: 130px; margin: 0 auto 20px auto;
+            border-radius: 50%; border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); overflow: hidden;
+            background: rgba(255,255,255,0.5);
+        }
+        .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 {
+            font-family: 'Baloo 2', cursive; 
+            font-weight: 800;
+            font-size: 3.5rem; color: #ff5ca0;
+            margin: 0; text-shadow: 3px 3px 0px rgba(255,255,255,0.9);
+            letter-spacing: 1px;
+        }
+        .info-pill {
+            display: inline-block; background: rgba(255,255,255,0.9); padding: 10px 30px; border-radius: 30px;
+            margin-top: 15px; font-weight: 700; color: #ff5ca0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px; margin-top: 40px;
+        }
+
+        /* --- ESTILOS DE LAS TARJETAS --- */
+        .glass-card {
+            height: 420px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            border-radius: 35px;
+            border: 2px solid white;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(255, 133, 188, 0.15);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.6); 
+            box-shadow: 0 25px 50px rgba(255, 133, 188, 0.3);
+            border-color: #ff85bc;
+        }
+
+        .card-header {
+            padding: 15px 25px; 
+            background: rgba(255, 255, 255, 0.5);
+            font-family: 'Baloo 2', cursive; font-weight: 700;
+            font-size: 1.5rem; color: #ff5ca0;
+            display: flex; justify-content: space-between; align-items: center;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.8);
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .card-frame {
+            flex: 1; margin: 15px; 
+            background: rgba(255,255,255,0.7);
+            border-radius: 25px; overflow: hidden; position: relative;
+            border: 2px solid rgba(255,255,255,0.8);
+            display: flex; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+
+        .card-frame iframe { width: 100%; height: 100%; border: none; pointer-events: none; opacity: 0.95; }
+
+        .card-footer { padding: 0 20px 20px 20px; text-align: center; }
+
+        .btn-glass {
+            background: rgba(255, 133, 188, 0.9);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 50px; 
+            font-family: 'Baloo 2', cursive; font-weight: 700;
+            font-size: 1.2rem;
+            width: 100%; cursor: pointer; transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 133, 188, 0.3);
+            border: 2px solid white;
+            text-shadow: 1px 1px 0 rgba(0,0,0,0.1);
+        }
+        .btn-glass:hover {
+            background: #ff5ca0; opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 133, 188, 0.5);
+        }
+
+        .contact-section { text-align: center; margin: 80px 0 40px 0; }
+        .contact-glass-bar {
+            display: inline-flex; gap: 15px; padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            border-radius: 60px; border: 3px solid white;
+            box-shadow: 0 10px 30px rgba(255, 133, 188, 0.2);
+        }
+        .contact-btn {
+            width: 60px; height: 60px; background: rgba(255,255,255,0.8); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.8rem; color: #ff5ca0; text-decoration: none;
+            transition: all 0.3s ease; border: 2px solid transparent;
+        }
+        .contact-btn:hover {
+            background: #ff85bc; color: white;
+            transform: translateY(-5px); border-color: white;
+            box-shadow: 0 10px 20px rgba(255, 133, 188, 0.4);
+        }
+
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 209, 220, 0.9); backdrop-filter: blur(10px);
+            z-index: 2000; justify-content: center; align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            width: 90%; height: 90%; background: rgba(255,255,255,0.95); border-radius: 40px;
+            padding: 20px; border: 8px solid var(--hk-pink-light);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15); display: flex; flex-direction: column;
+        }
+        .close-btn {
+            align-self: flex-end; background: var(--hk-pink); color: white; border: none;
+            padding: 10px 30px; border-radius: 50px; font-family: 'Baloo 2'; font-weight: 700; cursor: pointer;
+            margin-bottom: 10px; border: 2px solid white; box-shadow: 0 5px 15px rgba(255,133,188,0.3);
+        }
+
+        footer { text-align: center; padding: 30px; color: white; font-weight: 700; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); font-family: 'Quicksand'; }
+    </style>
+</head>
+<body>
+
+    <video autoplay muted loop id="bg-video">
+        <source src="fondo-kitty.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <audio id="sfx-sparkle" src="https://www.myinstants.com/media/sounds/twinkle-sound-effect.mp3"></audio>
+
+    <div class="content-wrapper">
+        <header>
+            <div class="header-glass">
+                <div class="avatar-container">
+                    <img src="perfil-kitty.jpg" alt="Hello Kitty Avatar">
+                </div>
+                <h1>Ingrid Sara Castilla Correa</h1>
+                <div class="info-pill">
+                    ❤️ Educación Matemática e Informática (VIII) | UNCP
+                </div>
+            </div>
+        </header>
+
+        <div class="grid">
+            
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Actividad Minecraft <i class="fas fa-cubes"></i></div>
+                <div class="card-frame">
+                    <iframe src="Actividad Minecraft (3).pdf"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('Actividad Minecraft (3).pdf')">📄 Ver Documento</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Gem <i class="fas fa-dungeon"></i></div>
+                <div class="card-frame">
+                    <iframe src="creandoungem.pdf"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('creandoungem.pdf')">🏰 Ver Guía</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Matemática en Máxima <i class="fas fa-square-root-alt"></i></div>
+                <div class="card-frame">
+                    <iframe src="matematicaenmaxima.pdf"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('matematicaenmaxima.pdf')">📐 Ver PDF</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Mate con Minecraft <i class="fas fa-cube"></i></div>
+                <div class="card-frame">
+                    <iframe src="matematicasconminecraft.pdf"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('matematicasconminecraft.pdf')">🎮 Ver PDF</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">eXeLearning WEB <i class="fas fa-globe"></i></div>
+                
+                <div class="card-frame">
+                     <iframe src="https://cris-suarez.github.io/matematic/"></iframe>
+                </div>
+
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('https://cris-suarez.github.io/matematic/')">🌐 Ir al Curso</button>
+                </div>
+            </div>
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Recurso AR (Video) <i class="fas fa-video"></i></div>
+                <div class="card-frame">
+                    <iframe src="https://drive.google.com/file/d/15eYZZfIhwc8jTWIy6O_A-i_Fegva578B/preview"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('https://drive.google.com/file/d/15eYZZfIhwc8jTWIy6O_A-i_Fegva578B/preview')">✨ Ver Video</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Sistemas Numéricos <i class="fas fa-calculator"></i></div>
+                <div class="card-frame">
+                    <iframe src="https://www.geogebra.org/material/iframe/id/kcyqgsku/width/400/height/300/border/888888/sfsb/true/smb/false/stb/false/ai/false"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('https://www.geogebra.org/material/iframe/id/kcyqgsku')">🧮 Abrir Actividad</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Recta Numérica <i class="fas fa-ruler"></i></div>
+                <div class="card-frame">
+                    <iframe src="https://www.geogebra.org/material/iframe/id/j3ynmjkv/width/400/height/300/border/888888/sfsb/true/smb/false/stb/false/ai/false"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('https://www.geogebra.org/material/iframe/id/j3ynmjkv')">📏 Explorar</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Multiplicación <i class="fas fa-times"></i></div>
+                <div class="card-frame">
+                    <iframe src="https://www.geogebra.org/material/iframe/id/gsgzsnvj/width/400/height/300/border/888888/sfsb/true/smb/false/stb/false/ai/false"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('https://www.geogebra.org/material/iframe/id/gsgzsnvj')">✖️ Practicar</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Autoevaluación <i class="fas fa-clipboard-check"></i></div>
+                <div class="card-frame">
+                    <iframe src="https://www.geogebra.org/material/iframe/id/a47bunvw/width/400/height/300/border/888888/sfsb/true/smb/false/stb/false/ai/false"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('https://www.geogebra.org/material/iframe/id/a47bunvw')">✅ Realizar Test</button>
+                </div>
+            </div>
+
+            <div class="glass-card" onmouseenter="playSparkle()">
+                <div class="card-header">Juego Scratch <i class="fas fa-gamepad"></i></div>
+                <div class="card-frame">
+                    <iframe src="https://scratch.mit.edu/projects/1259301337/embed" allowtransparency="true" frameborder="0" scrolling="no"></iframe>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-glass" onclick="expand('https://scratch.mit.edu/projects/1259301337/embed')">🎮 Jugar Ahora</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <div class="contact-glass-bar">
+                <a href="https://wa.me/51912313092" target="_blank" class="contact-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://github.com/castillaingrid63-hash" target="_blank" class="contact-btn" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" class="contact-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:castillaingrid63@gmail.com" class="contact-btn" title="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>💖 Ingrid Sara Castilla Correa - 2025 💖</p>
+    </footer>
+
+    <div id="fullModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">CERRAR ✖️</button>
+            <iframe id="fullFrame" src="" style="width:100%; height:100%; border:none; border-radius: 30px; background: white;"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const sparkleSound = document.getElementById('sfx-sparkle');
+        sparkleSound.volume = 0.2;
+
+        function playSparkle() {
+            sparkleSound.currentTime = 0;
+            sparkleSound.play().catch(e => {});
+        }
+
+        function expand(url) {
+            playSparkle();
+            document.getElementById('fullFrame').src = url;
+            document.getElementById('fullModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('fullFrame').src = '';
+            document.getElementById('fullModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
